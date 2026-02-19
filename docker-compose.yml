@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  backend:
+    build: ./mediation-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./mediation-backend:/app
+    environment:
+      - DATABASE_URL=sqlite:///./mediation.db
+      - SECRET_KEY=replace-me
+    restart: unless-stopped
+
+  frontend:
+    build: ./mediation-ui
+    ports:
+      - "5173:80"
+    restart: unless-stopped

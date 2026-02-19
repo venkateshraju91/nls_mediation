@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+node_modules/
+dist/
+.env
+mediation-backend/mediation.db
+*.pyc
+.DS_Store
